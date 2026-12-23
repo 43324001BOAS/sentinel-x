@@ -1,0 +1,4 @@
+"use client";
+import {useEffect,useState} from "react";
+export default function History(){const [rows,setRows]=useState<any[]>([]);useEffect(()=>{fetch("http://127.0.0.1:8000/api/history").then(r=>r.json()).then(setRows).catch(()=>{})},[]);
+return <div><h1 className="mb-2 text-2xl font-bold">Scan History</h1><p className="muted mb-5">Riwayat pemeriksaan yang tersimpan di SQLite.</p><div className="panel overflow-auto"><table className="w-full text-left text-sm"><thead><tr className="text-slate-400"><th className="p-2">ID</th><th>Type</th><th>Target</th><th>Verdict</th><th>Score</th><th>Date</th></tr></thead><tbody>{rows.map(x=><tr className="border-t border-slate-800" key={x.id}><td className="p-2">{x.id}</td><td>{x.kind}</td><td className="max-w-xs truncate">{x.target}</td><td>{x.verdict}</td><td>{x.score}</td><td>{x.created_at}</td></tr>)}</tbody></table>{!rows.length&&<p className="muted p-4">Belum ada data.</p>}</div></div>}

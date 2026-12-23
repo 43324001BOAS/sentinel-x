@@ -1,0 +1,11 @@
+.venv/
+node_modules/
+.next/
+__pycache__/
+*.pyc
+backend/sentinel.db
+backend/uploads/*
+backend/quarantine/*
+backend/reports/*
+backup-engine-*/*
+.env
